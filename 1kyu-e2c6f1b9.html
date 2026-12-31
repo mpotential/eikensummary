@@ -59,6 +59,11 @@
   .key-point{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid #EEF0F3;font-size:0.9rem;line-height:1.6;}
   .key-point:last-child{border-bottom:none;}
   .key-point .icon{font-size:1.1rem;flex-shrink:0;}
+  .concept-list{list-style:none;}
+  .concept-list li{padding:8px 12px;border-bottom:1px solid #EEF0F3;font-size:0.9rem;line-height:1.6;}
+  .concept-list li:last-child{border-bottom:none;}
+  .concept-covered{color:#1E8449;}
+  .concept-missing{color:#B03A2E;}
 </style>
 </head>
 <body>
@@ -128,9 +133,10 @@ function checkPw(){
       <div class="score-item" id="sc-content"><span class="score-label">📝 内容</span><span class="score-pts"><span id="pt-content">0</span><span> / 4</span></span></div>
       <div class="score-item" id="sc-structure"><span class="score-label">🔗 構成</span><span class="score-pts"><span id="pt-structure">0</span><span> / 4</span></span></div>
       <div class="score-item" id="sc-vocab"><span class="score-label">📚 語彙</span><span class="score-pts"><span id="pt-vocab">0</span><span> / 4</span></span></div>
-      <div class="score-item" id="sc-grammar"><span class="score-label">✅ 文法</span><span class="score-pts"><span id="pt-grammar">0</span><span> / 4</span></span></div>
+      <div class="score-item" id="sc-grammar"><span class="score-label">✅ 語数・文の形</span><span class="score-pts"><span id="pt-grammar">0</span><span> / 4</span></span></div>
     </div>
     <div class="card"><div class="card-title">💬 フィードバック</div><ul class="feedback-list" id="feedback-list"></ul></div>
+    <div class="card"><div class="card-title">🎯 要点チェック</div><ul class="concept-list" id="concept-list"></ul></div>
     <div class="card"><div class="card-title">✅ 模範解答</div><div class="model-answer-box"><p id="model-answer-text"></p><span class="model-word-badge" id="model-word-count"></span></div></div>
     <div class="card"><div class="card-title">📌 解説・ポイント</div><div id="explanation-content"></div></div>
     <div class="btn-row">
@@ -156,7 +162,8 @@ Psychologists argue that awareness alone is insufficient to overcome these biase
       {icon:"⚠️",text:"専門用語（confirmation bias・sunk cost fallacy）は言い換え不要だが、必ず定義を自分の言葉で補う"},
       {icon:"✅",text:"「Since mere awareness...is insufficient」で第3段落への転換を論理的に示す"},
       {icon:"⏱️",text:"時間配分：読解10分・構成メモ5分・記述13分・見直し2分"}
-    ]
+    ],
+    conceptGroups:[{"label": "認知バイアスが判断を歪める", "terms": ["cognitive bias", "cognitive biases", "bias", "distorted", "distort", "skewed", "irrational judgment", "irrationally", "judge irrationally", "biased thinking"]}, {"label": "確証バイアス：既存の信念に合う情報を好む", "terms": ["confirmation bias", "pre-existing beliefs", "existing beliefs", "aligns with their beliefs", "supports their beliefs", "favor information", "seek information that supports"]}, {"label": "反証を退け、客観的思考が損なわれる", "terms": ["reject contradictory", "dismiss contradictory", "contradictory evidence", "objective reasoning", "objective analysis", "undermining objective", "ignore opposing evidence"]}, {"label": "サンクコスト：失敗している事業を続ける", "terms": ["sunk cost", "persist with failing", "continue investing", "failing ventures", "failing endeavor", "keep investing in failure"]}, {"label": "過去の投資にとらわれ、将来の成果で判断しない", "terms": ["prior investment", "past investment", "already invested", "future outcomes", "future results", "money already spent"]}, {"label": "自覚だけでは不十分", "terms": ["awareness alone", "mere awareness", "awareness is insufficient", "knowing is not enough", "insufficient to counteract", "awareness does not overcome", "knowing about these", "does not overcome them", "knowledge alone"]}, {"label": "構造化した枠組みで代替的視点を検討する", "terms": ["structured framework", "structured frameworks", "pre-mortem", "devil's advocacy", "alternative viewpoints", "alternative perspectives", "other perspectives", "consider alternatives"]}]
   },
   {
     topic:"生物多様性と経済",wordCount:168,minWords:90,maxWords:110,
@@ -173,7 +180,8 @@ Bridging this divide requires a comprehensive policy framework that incorporates
       {icon:"⚠️",text:"「commodifying nature」「intrinsic ecological values」などの哲学的概念は言い換えより定義で補足する"},
       {icon:"✅",text:"「Resolving this tension requires」で第3段落の結論を1文で集約するテクニック"},
       {icon:"⏱️",text:"1級は抽象度が高いため「段落ごとに1文メモ」してから記述を開始すること"}
-    ]
+    ],
+    conceptGroups:[{"label": "生物多様性が急速に失われている", "terms": ["biodiversity is declining", "biodiversity loss", "declining rapidly", "species loss", "ecosystems are disappearing", "loss of biodiversity"]}, {"label": "生態系だけでなく経済への深刻な影響", "terms": ["economic consequences", "economic implications", "economic damage", "financial consequences", "severe economic", "harm the economy"]}, {"label": "水の浄化・炭素吸収・受粉などの生態系サービス", "terms": ["water purification", "carbon absorption", "carbon sequestration", "pollination", "flood regulation", "ecosystem services", "services provided by nature"]}, {"label": "その価値は数兆ドル規模", "terms": ["trillions of dollars", "trillion", "enormous economic value", "huge value", "vast economic value"]}, {"label": "自然資本評価で価値を可視化し保全を促す", "terms": ["natural capital valuation", "economically visible", "financial incentives", "incentivize conservation", "promote conservation", "monetary value", "assigning financial values"]}, {"label": "貨幣化により金銭的価値のない種が軽視される懸念", "terms": ["monetizing nature", "commodifying nature", "neglecting species", "without financial value", "only financially valuable", "overlooked species", "ignore species"]}, {"label": "経済的評価と自然の内在的価値の両立", "terms": ["intrinsic worth", "intrinsic value", "balance economic valuation", "policy framework", "policy frameworks", "both economic and intrinsic", "economic and ecological values"]}]
   },
   {
     topic:"デジタル通貨と金融政策",wordCount:175,minWords:90,maxWords:110,
@@ -190,7 +198,8 @@ Nevertheless, significant concerns persist regarding privacy, surveillance, and 
       {icon:"⚠️",text:"「enabling unprecedented state surveillance」→「enable extensive government surveillance」で言い換え"},
       {icon:"✅",text:"コロン「:」の後に批判内容を列挙する構造で情報を整理して示す"},
       {icon:"⏱️",text:"経済・金融トピックは専門用語が多い。「state-issued」「monetary stability」などは確実に押さえる"}
-    ]
+    ],
+    conceptGroups:[{"label": "CBDCが世界的に広がり、多くの国が検討している", "terms": ["central bank digital currencies", "cbdc", "cbdcs", "one hundred countries", "100 countries", "global momentum", "many countries", "countries exploring"]}, {"label": "暗号資産と違い国家が発行し安定性がある", "terms": ["state-issued", "issued by governments", "government-issued", "monetary stability", "state-backed", "sovereign", "issued by central banks"]}, {"label": "金融包摂を改善する可能性", "terms": ["financial inclusion", "access to financial services", "unbanked", "inclusion", "banking access"]}, {"label": "取引コスト低下と金融政策の手段になる", "terms": ["lower transaction costs", "reduce costs", "policy tools", "targeted stimulus", "programmability", "monetary policy", "cheaper transactions"]}, {"label": "政府による金融行動の監視への懸念", "terms": ["government surveillance", "surveillance of financial", "monitoring transactions", "privacy concerns", "state surveillance", "track financial behavior"]}, {"label": "預金移動で商業銀行が不安定化する懸念", "terms": ["destabilize commercial banking", "shift funds", "deposits move", "bank deposits", "central bank accounts", "commercial banks", "withdraw deposits"]}, {"label": "デジタル技術の効率性", "terms": ["technological efficiency", "digital efficiency", "efficient transactions", "faster payments", "decentralized cryptocurrencies"]}]
   },
   {
     topic:"民主主義の危機",wordCount:170,minWords:90,maxWords:110,
@@ -207,7 +216,8 @@ Defenders of democracy argue that its resilience lies in civil society, independ
       {icon:"⚠️",text:"「backsliding」は重要な政治用語。「democratic erosion」「democratic decline」と言い換え可"},
       {icon:"✅",text:"「—」（ダッシュ）で「institutions that...」という関係節を後置して情報を整理"},
       {icon:"⏱️",text:"抽象的な政治概念は「具体的なプロセス」として言い換えることで内容点を稼ぐ"}
-    ]
+    ],
+    conceptGroups:[{"label": "自由民主主義が世界的に圧力を受けている", "terms": ["liberal democracy", "democracy faces", "democratic backsliding", "mounting pressures", "democracy is under pressure", "democracies are weakening"]}, {"label": "ポピュリスト・権威主義勢力が権力を集中させる", "terms": ["populist", "authoritarian movements", "consolidate power", "exploit democratic processes", "seize power", "authoritarian leaders"]}, {"label": "制度への信頼低下とメディアの分断", "terms": ["eroding institutional trust", "loss of trust", "fragmenting media", "media ecosystems", "declining trust", "trust in institutions"]}, {"label": "経済格差に既存政党が対応できていない", "terms": ["economic inequality", "established parties have failed", "inequality", "mainstream parties failed", "parties have failed to address"]}, {"label": "デジタル上の偽情報による政治的操作", "terms": ["digital disinformation", "disinformation", "political manipulation", "misinformation", "manipulate voters", "false information online"]}, {"label": "市民社会・独立した司法・自由な報道が支える", "terms": ["civil society", "independent judiciaries", "independent courts", "free press", "independent media", "judiciary"]}, {"label": "市民の積極的参加で権威主義に抵抗できる", "terms": ["engaged citizenry", "active citizens", "withstand authoritarian", "democratic resilience", "public support", "citizens defend democracy"]}]
   },
   {
     topic:"AIと倫理的課題",wordCount:173,minWords:90,maxWords:110,
@@ -224,7 +234,8 @@ Policymakers face the challenge of fostering AI innovation while preventing harm
       {icon:"⚠️",text:"「black boxes」は比喩的表現。「complex and opaque models」などと言い換えも可"},
       {icon:"✅",text:"「as proposed frameworks range from A to B」でrangeを使った幅の表現を活用"},
       {icon:"⏱️",text:"「systemic discrimination」「civil liberties」は1級頻出。確実に使いこなせるようにする"}
-    ]
+    ],
+    conceptGroups:[{"label": "刑事司法や医療など重要な分野でAIが使われる", "terms": ["criminal justice", "healthcare", "high-stakes", "deployed in", "used in courts", "medical decisions", "important decisions"]}, {"label": "過去のデータで学習し社会の偏見を増幅する", "terms": ["historical data", "perpetuate biases", "amplify existing", "social biases", "reproduce discrimination", "trained on data", "existing biases"]}, {"label": "説明責任と透明性が求められる", "terms": ["algorithmic accountability", "transparency", "explainable", "accountability", "explain decisions", "transparent decisions"]}, {"label": "人間の監督が必要だが複雑で難しい", "terms": ["human oversight", "complexity of advanced models", "difficult to explain", "black box", "human control", "hard to understand"]}, {"label": "革新と害の防止のバランス", "terms": ["balancing innovation", "harm prevention", "innovation with safety", "balance benefits and risks", "prevent harm"]}, {"label": "分野別指針から包括的立法までの規制枠組み", "terms": ["sector-specific guidelines", "comprehensive legislation", "regulation", "legal frameworks", "rules", "guidelines", "laws"]}, {"label": "過剰規制への警告と無規制の差別への懸念", "terms": ["over-regulation", "unregulated", "systemic discrimination", "excessive regulation", "without regulation", "discrimination"]}]
   },
   {
     topic:"人口減少と経済",wordCount:171,minWords:90,maxWords:110,
@@ -241,7 +252,8 @@ Critics warn, however, that these solutions are insufficient in isolation. Immig
       {icon:"⚠️",text:"「pronatalist policies」は重要語。「policies to raise birth rates」と言い換えても可"},
       {icon:"✅",text:"「necessitating a comprehensive and adaptive policy approach」で分詞構文を使って締める"},
       {icon:"⏱️",text:"複数の解決策を列挙する際は「include A, B, and C, though...」の構造が語数効率が高い"}
-    ]
+    ],
+    conceptGroups:[{"label": "出生率低下と高齢化による人口減少", "terms": ["falling birth rates", "aging populations", "ageing populations", "demographic decline", "population decline", "fewer births", "aging society"]}, {"label": "年金・医療・社会保障の財政持続可能性への脅威", "terms": ["fiscal sustainability", "pension", "healthcare", "social security", "welfare systems", "public finances", "sustainability of pension"]}, {"label": "移民で労働力を拡大する", "terms": ["immigration", "expand the labor force", "immigrant workers", "foreign workers", "increase the workforce"]}, {"label": "自動化で労働力不足を補う", "terms": ["automation", "labor shortages", "offset labor", "robots", "automated systems", "worker shortages"]}, {"label": "子育て支援など出生を促す政策", "terms": ["pronatalist", "subsidized childcare", "fertility incentives", "child benefits", "support families", "childcare support"]}, {"label": "各対策には限界・抵抗・格差の懸念がある", "terms": ["limited effectiveness", "political resistance", "deepening inequality", "rarely produce", "in isolation", "each has limits", "limited impact"]}, {"label": "包括的で適応的な政策の組み合わせが必要", "terms": ["comprehensive", "adaptive policy", "combined approach", "integrated policies", "multiple measures", "comprehensive approach"]}]
   },
   {
     topic:"量子コンピューティングの可能性",wordCount:168,minWords:90,maxWords:110,
@@ -258,7 +270,8 @@ However, significant technical barriers remain. Building stable qubits that main
       {icon:"⚠️",text:"「render current encryption methods obsolete」→「threaten to break current encryption methods」で言い換え"},
       {icon:"✅",text:"セミコロン「;」を使って複数の応用分野を並列する構造で語数を効率化"},
       {icon:"⏱️",text:"科学技術トピックは専門用語（qubit・coherence・fault-tolerant）を正確に使うと語彙点が高い"}
-    ]
+    ],
+    conceptGroups:[{"label": "重ね合わせともつれという量子の原理", "terms": ["superposition", "entanglement", "quantum mechanical", "quantum principles", "quantum mechanics"]}, {"label": "古典コンピュータでは不可能な複雑問題を高速に解く", "terms": ["classical computers", "impossible for classical", "complex problems", "much faster", "speeds impossible", "solve complex"]}, {"label": "創薬・分子シミュレーションへの応用", "terms": ["pharmaceuticals", "drug discovery", "molecular simulation", "new medicines", "simulate molecules", "medicine"]}, {"label": "暗号を破る脅威と新しい安全対策の必要性", "terms": ["cryptography", "break current encryption", "encryption methods", "security protocols", "threaten encryption", "new encryption"]}, {"label": "金融分野での最適化", "terms": ["finance", "optimization tools", "financial optimization", "optimize portfolios", "financial modeling"]}, {"label": "量子ビットの coherence 維持など技術的障壁", "terms": ["qubit coherence", "engineering barriers", "maintaining coherence", "technical challenges", "error correction", "qubits"]}, {"label": "完全な誤り耐性を持つ機械はまだ先", "terms": ["fault-tolerant", "decades away", "fully fault", "years away", "long-term", "still distant"]}]
   },
   {
     topic:"グローバルサプライチェーンの脆弱性",wordCount:169,minWords:90,maxWords:110,
@@ -275,7 +288,8 @@ Critics of reshoring, however, point out that domestically produced goods are ge
       {icon:"⚠️",text:"「reshoring」の定義を括弧で後置する方法と、定義せずに文脈から伝える方法の使い分けを練習する"},
       {icon:"✅",text:"「preserving A while B」で「AとBの両立」を表す重要構文"},
       {icon:"⏱️",text:"経済・ビジネストピックでは「strategic reserves」「competitive advantage」などを積極的に活用"}
-    ]
+    ],
+    conceptGroups:[{"label": "パンデミックが供給網の脆弱性を露呈した", "terms": ["pandemic exposed", "fragility", "vulnerable supply chains", "covid-19", "exposed weaknesses", "fragile supply chains"]}, {"label": "集中・専門化した網で不足が連鎖した", "terms": ["concentrated", "specialized networks", "cascading shortages", "semiconductors", "medical equipment", "shortages", "concentrated production"]}, {"label": "生産の国内回帰（リショアリング）", "terms": ["reshoring", "bring production home", "domestic production", "return manufacturing", "produce at home"]}, {"label": "複数地域の供給先への分散", "terms": ["diversification", "multiple regional suppliers", "diversify suppliers", "regional suppliers", "alternative suppliers", "diversifying"]}, {"label": "価格上昇と競争力低下への批判", "terms": ["raises consumer prices", "higher prices", "undermines competitiveness", "less competitive", "cost increases", "increase prices"]}, {"label": "完全な自給・独立は現実的でない", "terms": ["complete independence", "impractical", "self-sufficiency is unrealistic", "cannot be fully independent", "complete supply chain independence"]}, {"label": "貿易の効率を保ちつつ戦略的分散と備蓄", "terms": ["balanced approach", "preserving global trade", "stockpiling critical goods", "strategic diversification", "trade efficiencies", "stockpiling", "balance efficiency and security"]}]
   },
   {
     topic:"脳科学と自由意志",wordCount:166,minWords:90,maxWords:110,
@@ -292,7 +306,8 @@ Neuroscientists increasingly caution against overstating the implications of Lib
       {icon:"⚠️",text:"「compatibilism」「determinism」は哲学専門語。定義を括弧か関係節で補足すること"},
       {icon:"✅",text:"「—」（ダッシュ）で定義を挿入した後、「a conception sufficient to...」で評価を加える"},
       {icon:"⏱️",text:"哲学・認知科学トピックは最難度。段落ごとの論点（主張・反論・留保）を先にメモしてから書く"}
-    ]
+    ],
+    conceptGroups:[{"label": "Libetの実験：意識的意図より前に無意識の神経活動", "terms": ["libet", "unconscious neural activity", "preceding conscious intention", "brain activity before", "neural activity", "before conscious"]}, {"label": "自由意志は本物かという議論の再燃", "terms": ["free will is genuine", "free will", "conscious choices", "debate about free will", "whether free will"]}, {"label": "意識的選択は決定済み過程の後付け説明という見方", "terms": ["post-hoc rationalizations", "predetermined neural", "rationalizations", "determined in advance", "illusion of choice", "after-the-fact explanations"]}, {"label": "両立論：価値に従い強制なく行動すること", "terms": ["compatibilists", "compatible with determinism", "according to one's values", "without coercion", "act on values", "compatibilism"]}, {"label": "その自由意志概念で道徳的責任を支えられる", "terms": ["moral responsibility", "underpin moral", "responsibility", "accountable for actions", "moral accountability"]}, {"label": "実験の方法論的限界と過剰解釈への警告", "terms": ["methodological limitations", "overinterpreting", "limitations of the experiments", "caution against", "methodological problems"]}, {"label": "神経科学だけでは哲学の問題を解決できない", "terms": ["philosophy", "neuroscience alone cannot", "cannot resolve", "philosophical questions", "beyond neuroscience", "philosophical domain"]}]
   },
   {
     topic:"核融合エネルギーの展望",wordCount:167,minWords:90,maxWords:110,
@@ -309,7 +324,8 @@ Despite this momentum, formidable challenges remain before fusion becomes a viab
       {icon:"⚠️",text:"「perpetually been 'thirty years away'」は有名な引用。引用符を使って原文の表現を活かす"},
       {icon:"✅",text:"「:」の後に課題を列挙する構造で情報を整理して示す"},
       {icon:"⏱️",text:"科学トピックでは数字・固有名詞を積極的に使うと内容点が高くなる"}
-    ]
+    ],
+    conceptGroups:[{"label": "核融合は星の過程をまねて膨大なエネルギーを生む", "terms": ["nuclear fusion", "stellar processes", "vast energy", "mimics stars", "huge amounts of energy", "fusion energy"]}, {"label": "放射性廃棄物が少なく水素燃料は豊富", "terms": ["minimal radioactive waste", "little radioactive waste", "inexhaustible hydrogen", "abundant hydrogen", "low waste", "hydrogen fuel"]}, {"label": "2022年の点火達成という突破口", "terms": ["2022 ignition", "national ignition facility", "ignition milestone", "breakthrough", "achieved ignition", "ignition"]}, {"label": "民間投資の増加で楽観が戻った", "terms": ["private investment", "surging investment", "optimism", "investors", "renewed hope", "investment has increased"]}, {"label": "高温プラズマの維持が難しい", "terms": ["sustaining plasma", "high-performance plasma", "maintain plasma", "plasma stability", "sustaining high-performance plasma"]}, {"label": "炉に耐える材料開発の課題", "terms": ["reactor-resistant materials", "materials that withstand", "reactor materials", "extreme heat materials", "developing materials"]}, {"label": "商用化はまだ遠く、慎重論がある", "terms": ["thirty years away", "commercialization", "skeptics caution", "decades away", "temper enthusiasm", "practical use is distant", "rapid commercialization"]}]
   }
 ];
 
@@ -349,6 +365,45 @@ function updateWordCount() {
 
 function resetAnswer() { document.getElementById('answer-input').value = ''; updateWordCount(); }
 
+
+function stemWord(w) {
+  w = w.toLowerCase().replace(/['’]s$/,'').replace(/[^a-z]/g,'');
+  if (w.length > 4 && w.endsWith('ies')) w = w.slice(0,-3) + 'y';
+  else if (w.length > 5 && w.endsWith('ing')) { w = w.slice(0,-3); if (/(.)\1$/.test(w)) w = w.slice(0,-1); }
+  else if (w.length > 4 && w.endsWith('ed')) { w = w.slice(0,-2); if (/(.)\1$/.test(w)) w = w.slice(0,-1); }
+  else if (w.length > 4 && /(s|x|z|ch|sh)es$/.test(w)) w = w.slice(0,-2);
+  else if (w.length > 3 && w.endsWith('s') && !w.endsWith('ss')) w = w.slice(0,-1);
+  if (w.length > 4 && w.endsWith('e')) w = w.slice(0,-1);
+  return w;
+}
+function tokenStems(text) {
+  return (text.toLowerCase().match(/[a-z]+(?:['’][a-z]+)?/g) || []).map(stemWord);
+}
+function termMatches(userStems, term) {
+  const t = tokenStems(term);
+  if (!t.length) return false;
+  for (let i = 0; i + t.length <= userStems.length; i++) {
+    if (t.every((w,j) => userStems[i+j] === w)) return true;
+  }
+  return false;
+}
+function errorHints(text) {
+  const hints = [];
+  const baseVerbs = {go:'goes',have:'has',do:'does',make:'makes',take:'takes',come:'comes',give:'gives',show:'shows',lead:'leads',cause:'causes',need:'needs',require:'requires',seem:'seems',become:'becomes',remain:'remains',depend:'depends',include:'includes',provide:'provides',allow:'allows',help:'helps',work:'works',exist:'exists',occur:'occurs',reduce:'reduces',increase:'increases',promote:'promotes',support:'supports',suggest:'suggests',indicate:'indicates'};
+  let m;
+  const re1 = /\b(he|she|it)\s+(go|have|do|make|take|come|give|show|lead|cause|need|require|seem|become|remain|depend|include|provide|allow|help|work|exist|occur|reduce|increase|promote|support|suggest|indicate)\b/gi;
+  while ((m = re1.exec(text)) !== null) hints.push('✏️ 直し方ヒント：「' + m[0] + '」は三人称単数なので「' + m[1] + ' ' + baseVerbs[m[2].toLowerCase()] + '」になります。');
+  if (/\bpeople\s+is\b/i.test(text)) hints.push('✏️ 直し方ヒント：「people is」は「people are」になります（people は複数扱いです）。');
+  if (/\b(children|men|women)\s+is\b/i.test(text)) hints.push('✏️ 直し方ヒント：複数形の主語には is ではなく are を使います。');
+  const re2 = /\bmore\s+(better|worse|easier|harder|faster|slower|bigger|smaller|higher|lower|stronger|weaker)\b/gi;
+  while ((m = re2.exec(text)) !== null) hints.push('✏️ 直し方ヒント：「' + m[0] + '」は比較級が重なっています。more を取って「' + m[1] + '」だけにします。');
+  const re3 = /\b([A-Za-z]{2,})\s+\1\b/gi;
+  while ((m = re3.exec(text)) !== null) {
+    if (!/^(had|that)$/i.test(m[1])) hints.push('✏️ 直し方ヒント：「' + m[0] + '」と同じ単語が続いています。1つで十分です。');
+  }
+  if (/^\s*[a-z]/.test(text) || /[.!?]\s+[a-z]/.test(text)) hints.push('✏️ 直し方ヒント：文の最初の文字は大文字にします。');
+  return [...new Set(hints)].slice(0,4);
+}
 function scoreAnswer(userText, q) {
   const user = userText.toLowerCase();
   const model = q.modelAnswer.toLowerCase();
@@ -357,10 +412,13 @@ function scoreAnswer(userText, q) {
   const count = countWords(userText);
   let content = 0, structure = 0, vocab = 0, grammar = 0;
   const feedback = [];
-  const hits = modelKeywords.filter(w => user.includes(w.replace(/[^a-z]/g,''))).length;
-  const ratio = hits / Math.max(modelKeywords.length, 1);
-  content = ratio >= 0.5 ? 4 : ratio >= 0.35 ? 3 : ratio >= 0.2 ? 2 : 1;
-  if (content < 3) feedback.push('📝 内容：模範解答のキーワードをより多く含めましょう。3段落の主要論点が全て入っていますか？');
+  const userStems = tokenStems(userText);
+  const groups = q.conceptGroups || [];
+  const coveredConcepts = groups.filter(g => g.terms.some(t => termMatches(userStems, t)));
+  const missingConcepts = groups.filter(g => !coveredConcepts.includes(g));
+  const ratio = groups.length ? coveredConcepts.length / groups.length : 0;
+  content = ratio >= 0.75 ? 4 : ratio >= 0.55 ? 3 : ratio >= 0.35 ? 2 : 1;
+  if (content < 3) feedback.push('📝 内容：下の「要点チェック」で抜けている要点を確認し、3段落の主要論点を入れましょう。');
   const connectives = ['however','therefore','thus','moreover','furthermore','nevertheless','consequently','in addition','although','while','whereas','despite','yet','similarly','conversely','notwithstanding'];
   const connCount = connectives.filter(c => user.includes(c)).length;
   const sentences = userText.split(/[.!?]+/).filter(s => s.trim().length > 3).length;
@@ -375,8 +433,9 @@ function scoreAnswer(userText, q) {
   const avgLen = userWords.length / Math.max(sentences, 1);
   grammar = (inRange ? 2 : 1) + (avgLen >= 12 && avgLen <= 30 ? 1 : 0) + (userText.includes(',') || userText.includes(';') ? 1 : 0);
   if (!inRange) feedback.push('✅ 語数：' + count + '語です。目標の' + q.minWords + '〜' + q.maxWords + '語に調整しましょう。');
+  errorHints(userText).forEach(h => feedback.push(h));
   if (feedback.length === 0) feedback.push('🏆 素晴らしい要約です！内容・構成・語彙・語数すべてバランスが取れています。');
-  return { content, structure, vocab, grammar, total: content + structure + vocab + grammar, feedback };
+  return { content, structure, vocab, grammar, total: content + structure + vocab + grammar, feedback, coveredConcepts, missingConcepts };
 }
 
 function getScoreClass(pt) { return pt >= 4 ? 'great' : pt >= 3 ? 'good' : pt >= 2 ? 'fair' : 'poor'; }
@@ -403,6 +462,9 @@ function submitAnswer() {
   const ul = document.getElementById('feedback-list');
   ul.innerHTML = '';
   result.feedback.forEach(f => { const li = document.createElement('li'); li.textContent = f; ul.appendChild(li); });
+  const cl = document.getElementById('concept-list'); cl.innerHTML = '';
+  result.coveredConcepts.forEach(g => { const li = document.createElement('li'); li.className = 'concept-covered'; li.textContent = '○ 入っていた要点：' + g.label; cl.appendChild(li); });
+  result.missingConcepts.forEach(g => { const li = document.createElement('li'); li.className = 'concept-missing'; li.textContent = '× 抜けていた要点：' + g.label; cl.appendChild(li); });
   document.getElementById('model-answer-text').textContent = q.modelAnswer;
   document.getElementById('model-word-count').textContent = '語数：' + q.modelWords + '語';
   const exDiv = document.getElementById('explanation-content');
