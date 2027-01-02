@@ -70,6 +70,11 @@
   .key-point { display: flex; gap: 10px; padding: 10px 0; border-bottom: 1px solid #EEF0F3; font-size: 0.9rem; line-height: 1.6; }
   .key-point:last-child { border-bottom: none; }
   .key-point .icon { font-size: 1.1rem; flex-shrink: 0; }
+  .concept-list { list-style: none; }
+  .concept-list li { padding: 8px 12px; border-bottom: 1px solid #EEF0F3; font-size: 0.9rem; line-height: 1.6; }
+  .concept-list li:last-child { border-bottom: none; }
+  .concept-covered { color: #1E8449; }
+  .concept-missing { color: #B03A2E; }
   .nav-counter { background: white; border-radius: 10px; padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 2px 6px rgba(0,0,0,0.06); margin-bottom: 16px; }
   .counter-text { font-size: 0.9rem; color: var(--gray); font-weight: 600; }
   .counter-num { font-size: 1.1rem; font-weight: 800; color: var(--navy); }
@@ -144,11 +149,15 @@ function checkPw(){
       <div class="score-item" id="sc-content"><span class="score-label">📝 内容</span><span class="score-pts"><span id="pt-content">0</span><span> / 4</span></span></div>
       <div class="score-item" id="sc-structure"><span class="score-label">🔗 構成</span><span class="score-pts"><span id="pt-structure">0</span><span> / 4</span></span></div>
       <div class="score-item" id="sc-vocab"><span class="score-label">📚 語彙</span><span class="score-pts"><span id="pt-vocab">0</span><span> / 4</span></span></div>
-      <div class="score-item" id="sc-grammar"><span class="score-label">✅ 文法</span><span class="score-pts"><span id="pt-grammar">0</span><span> / 4</span></span></div>
+      <div class="score-item" id="sc-grammar"><span class="score-label">✅ 語数・文の形</span><span class="score-pts"><span id="pt-grammar">0</span><span> / 4</span></span></div>
     </div>
     <div class="card">
       <div class="card-title">💬 フィードバック</div>
       <ul class="feedback-list" id="feedback-list"></ul>
+    </div>
+    <div class="card">
+      <div class="card-title">🎯 要点チェック</div>
+      <ul class="concept-list" id="concept-list"></ul>
     </div>
     <div class="card">
       <div class="card-title">✅ 模範解答</div>
@@ -184,7 +193,8 @@ Lack of sleep can cause serious health problems. People who do not sleep enough 
       { icon: "📌", text: "第2段落：悪影響を「such as」でまとめ、結論を「Therefore」でつなぐ" },
       { icon: "⚠️", text: "「Many people do not get enough sleep.」は元文コピー → 言い換えが必要！" },
       { icon: "✅", text: "言い換え例：「Insufficient sleep」「leads to」「health issues」" }
-    ]
+    ],
+    conceptGroups:[{"label": "忙しさとスマホで十分眠れない", "terms": ["not get enough sleep", "busy lives", "smartphone use", "lack of sleep", "insufficient sleep", "busy schedules", "phones before bed", "busy", "not sleep enough", "do not sleep enough"]}, {"label": "体重増加とホルモン変化", "terms": ["weight gain", "hormonal changes", "hormones", "gain weight", "hunger hormones"]}, {"label": "集中と記憶の困難", "terms": ["difficulty concentrating", "concentrating and remembering", "focus and remember", "concentration", "memory problems", "harder to concentrate"]}, {"label": "専門家は睡眠習慣の改善を強調", "terms": ["experts emphasize", "improving sleep habits", "better sleep habits", "experts say", "sleep habits"]}, {"label": "健康維持に不可欠", "terms": ["essential for maintaining good health", "maintaining good health", "important for health", "stay healthy", "good health", "health issues"]}]
   },
   {
     topic: "プラスチックごみ問題",
@@ -200,7 +210,8 @@ To solve this problem, some countries have introduced laws to reduce the use of 
       { icon: "📌", text: "段落2：法的規制・企業の取り組み・個人の行動の3つを圧縮" },
       { icon: "⚠️", text: "3つの情報（政府・企業・個人）すべてを入れると語数オーバーになりやすい → 「equally important」などでまとめる" },
       { icon: "✅", text: "「Nevertheless」で逆説を示し、個人の努力を強調" }
-    ]
+    ],
+    conceptGroups:[{"label": "プラスチックごみが海に流れ海洋生物を害する", "terms": ["plastic waste", "ending up in the ocean", "harming marine life", "ocean", "sea animals", "marine life", "pollutes the water"]}, {"label": "政府が使い捨てプラスチックを禁止", "terms": ["banned single-use plastics", "governments have banned", "laws to reduce", "ban plastic bags", "single-use plastics", "reduce single-use"]}, {"label": "企業が代替素材を開発", "terms": ["alternative materials", "companies are creating", "new materials", "replace plastic", "developing materials", "alternatives to plastic"]}, {"label": "個人のリサイクルと消費削減", "terms": ["recycling", "reducing plastic consumption", "personal actions", "individual efforts", "reduce plastic use", "daily life"]}, {"label": "個人の行動も同じくらい重要", "terms": ["equally important", "also necessary", "experts stress", "individual actions matter", "personal efforts are important", "make a real difference"]}]
   },
   {
     topic: "SNSと若者",
@@ -216,7 +227,8 @@ However, there are also concerns about the negative effects of social media. Stu
       { icon: "📌", text: "段落2：デメリット（不安・うつ）→解決策（スクリーンタイム制限）" },
       { icon: "⚠️", text: "「particularly when」→「especially when」に言い換えて多様な語彙を示す" },
       { icon: "✅", text: "「As a result」で因果関係を明示" }
-    ]
+    ],
+    conceptGroups:[{"label": "SNSでつながり自己表現できる", "terms": ["stay connected", "express themselves", "social media plays a major role", "connect with friends", "creative expression", "teenagers lives"]}, {"label": "使いすぎと不安・うつ", "terms": ["excessive use", "anxiety and depression", "too much social media", "mental health problems", "linked to anxiety", "overuse"]}, {"label": "他人と自分を比べる", "terms": ["compare themselves with others", "compare themselves", "comparison online", "comparing with others", "see others online"]}, {"label": "親や教育者が制限を促す", "terms": ["parents and educators", "urging young people", "adults encourage", "parents and teachers", "educators are urging"]}, {"label": "画面時間の制限", "terms": ["limit their screen time", "screen time", "reduce time online", "limit social media use", "less screen time"]}]
   },
   {
     topic: "食品ロス問題",
@@ -232,7 +244,8 @@ Reducing food waste is important for both the environment and the economy. When 
       { icon: "📌", text: "段落2：環境・経済への影響 + 解決策（計画的な食事・寄付）" },
       { icon: "⚠️", text: "「one third」「one-third」どちらも可。ハイフンの有無は減点されない" },
       { icon: "✅", text: "「To tackle this」で問題→解決策への転換を明示" }
-    ]
+    ],
+    conceptGroups:[{"label": "世界の食料の約3分の1が廃棄される", "terms": ["one third of the world's food", "one third", "food is wasted", "third of food", "wasted each year", "food waste"]}, {"label": "豊かな国では消費者段階の廃棄が多い", "terms": ["wealthy nations", "consumer level", "rich countries", "at home", "consumers waste", "developed countries"]}, {"label": "水やエネルギーなど資源の無駄", "terms": ["wastes resources", "water and energy", "resources such as water", "waste of resources", "energy and water"]}, {"label": "献立計画と食品寄付の推進", "terms": ["meal planning", "food donations", "governments are promoting", "donate food", "plan meals", "food donation"]}, {"label": "個人の生活習慣の変化で減らせる", "terms": ["individual lifestyle changes", "lifestyle changes", "reduce food waste", "change habits", "significantly reduce", "personal changes"]}]
   },
   {
     topic: "テレワークの普及",
@@ -248,7 +261,8 @@ Remote work has both advantages and disadvantages. On the positive side, workers
       { icon: "📌", text: "段落2：メリット（通勤なし・満足度向上）とデメリット（孤立・やる気低下）を対比" },
       { icon: "⚠️", text: "「On the positive side / On the negative side」は要約では「while」「however」に置き換える" },
       { icon: "✅", text: "「Therefore, companies need to」で解決策の必要性をシンプルに結論付ける" }
-    ]
+    ],
+    conceptGroups:[{"label": "通信技術の進歩とパンデミック後も継続", "terms": ["communication technology", "after the pandemic", "remote work has grown", "widespread", "many companies continuing", "technology advances"]}, {"label": "通勤がなく満足度が上がる", "terms": ["eliminating commuting", "improving satisfaction", "no commute", "benefits workers", "happier workers", "save commuting time"]}, {"label": "意欲の低下に苦労する", "terms": ["struggle with motivation", "motivation", "hard to stay motivated", "lose motivation", "working alone"]}, {"label": "社会的孤立", "terms": ["social isolation", "feel isolated", "loneliness", "isolated", "lack of contact", "alone"]}, {"label": "企業による支援体制の必要性", "terms": ["support systems", "companies need to develop", "support remote workers", "help employees", "support for remote workers", "systems to support"]}]
   },
   {
     topic: "再生可能エネルギー",
@@ -264,7 +278,8 @@ However, switching to renewable energy is not easy. Solar and wind power depend 
       { icon: "📌", text: "段落2：課題（天候依存・コスト高）+ 各国の投資拡大" },
       { icon: "⚠️", text: "「solar and wind power」を2回使わず「renewables」と省略して語数を節約" },
       { icon: "✅", text: "「Despite this」で課題を認めながらも前向きな結論につなぐ" }
-    ]
+    ],
+    conceptGroups:[{"label": "化石燃料不足とエネルギー需要の増加", "terms": ["fossil fuel shortages", "rising energy demand", "energy demand", "fossil fuels", "shortage of fossil fuels", "demand for energy"]}, {"label": "太陽光・風力など再生可能エネルギー", "terms": ["renewable sources", "solar and wind", "solar power", "wind power", "renewables", "clean energy"]}, {"label": "クリーンで無限、二酸化炭素削減に重要", "terms": ["clean limitless", "reducing carbon emissions", "carbon emissions", "vital for reducing", "limitless resources", "cut emissions"]}, {"label": "天候依存による供給不安定と高いインフラ費用", "terms": ["dependence on weather", "supply instability", "infrastructure costs are high", "weather conditions", "unstable supply", "high costs", "expensive infrastructure"]}, {"label": "気候変動対策として投資拡大", "terms": ["expanding investment in renewables", "investment in renewables", "combat climate change", "many countries are expanding", "invest more", "fight climate change"]}]
   },
   {
     topic: "高齢化社会の課題",
@@ -280,7 +295,8 @@ One major challenge is the rising cost of healthcare and pensions. As people liv
       { icon: "📌", text: "段落2：課題（医療・年金費増大）＋ 対策（移民・定年延長）" },
       { icon: "⚠️", text: "「aging population」「aged society」どちらも可。同義語を使い分けることで語彙点を稼げる" },
       { icon: "✅", text: "「though these measures remain controversial」で逆接を後置して自然な流れに" }
-    ]
+    ],
+    conceptGroups:[{"label": "出生率低下と平均寿命の上昇で高齢化", "terms": ["falling birth rates", "rising life expectancy", "aging populations", "ageing populations", "people live longer", "fewer births"]}, {"label": "働く世代が減り退職者を支える負担増", "terms": ["working-age population", "supports retirees", "fewer workers", "working population", "support older people", "retirees"]}, {"label": "医療費と年金費用の上昇", "terms": ["healthcare and pension costs", "pension costs", "healthcare costs", "medical costs", "costs rise", "drives up costs"]}, {"label": "移民推進や定年引き上げ", "terms": ["promoting immigration", "raising the retirement age", "immigration", "retirement age", "accept immigrants", "work longer"]}, {"label": "議論があり反発もある", "terms": ["controversial", "public resistance", "face resistance", "people oppose", "measures remain controversial", "not popular"]}]
   },
   {
     topic: "観光業と環境問題",
@@ -296,7 +312,8 @@ In recent years, the concept of sustainable tourism has gained attention as a wa
       { icon: "📌", text: "段落2：持続可能な観光（環境配慮の旅行・入場制限）" },
       { icon: "⚠️", text: "「sustainable tourism」は重要キーワード。コピーは避け、定義を簡潔に補足する" },
       { icon: "✅", text: "「To address this」で問題→解決策の流れをスムーズにつなぐ" }
-    ]
+    ],
+    conceptGroups:[{"label": "観光は経済的利益をもたらす", "terms": ["economic benefits", "tourism generates", "brings money", "benefits the economy", "significant economic", "income from tourism"]}, {"label": "混雑と汚染による環境破壊", "terms": ["environmental damage", "overcrowding and pollution", "pollution", "too many tourists", "damage the environment", "overcrowding"]}, {"label": "持続可能な観光と人気の低い地域への訪問", "terms": ["sustainable tourism", "less popular areas", "minimizing environmental impact", "visit less crowded places", "reduce impact", "eco tourism"]}, {"label": "脆弱な生態系への来訪者制限", "terms": ["visitor limits", "vulnerable ecosystems", "limit visitors", "imposed limits", "protect ecosystems", "restrict tourism"]}, {"label": "観光成長と保全のバランス", "terms": ["balancing tourism growth with conservation", "balance tourism and conservation", "conservation is crucial", "balance growth and protection", "protect nature while", "experts argue"]}]
   },
   {
     topic: "グローバル化と文化",
@@ -312,7 +329,8 @@ However, globalization also has a negative side. Some experts worry that the spr
       { icon: "📌", text: "段落2：デメリット（西洋文化の普及による地域文化・言語の消滅）＋ 対策" },
       { icon: "⚠️", text: "「In response」は自然な逆接・対応を示す接続語。「However」「Nevertheless」と使い分けよう" },
       { icon: "✅", text: "「threatens to erode」で動詞を使って簡潔に意味を圧縮する表現" }
-    ]
+    ],
+    conceptGroups:[{"label": "食・音楽・考え方が国境を越えて広がる", "terms": ["spreading food music and ideas", "across borders", "food and music", "ideas across borders", "enriched daily life", "globalization has enriched"]}, {"label": "西洋文化が世界メディアを通じて支配的", "terms": ["dominance of western culture", "western culture", "global media", "western influence", "dominant culture", "media from the west"]}, {"label": "地元の伝統と言語が衰える恐れ", "terms": ["erode local traditions and languages", "local traditions", "threatens traditions", "lose local culture", "languages disappear", "traditional culture"]}, {"label": "地域社会が文化遺産を守る取り組み", "terms": ["preserve their cultural heritage", "communities are actively working", "protect cultural heritage", "preserve traditions", "local communities", "cultural heritage"]}, {"label": "母語の使用を促す", "terms": ["promote the use of native languages", "native languages", "use their own language", "mother tongue", "local languages", "promote native"]}]
   },
   {
     topic: "ストレスとメンタルヘルス",
@@ -328,7 +346,8 @@ Fortunately, there are many effective ways to manage stress. Regular exercise is
       { icon: "📌", text: "段落2：対処法（運動・マインドフルネス・専門家への相談）を圧縮" },
       { icon: "⚠️", text: "対処法は3つあるが「including A, B, and C」で1文に収めて語数節約" },
       { icon: "✅", text: "「proactive measures」で「早めの行動」という意味を1語で表現できる" }
-    ]
+    ],
+    conceptGroups:[{"label": "現代生活でストレスと不安が増加", "terms": ["stress and anxiety", "increasingly prevalent", "modern life", "more stress", "anxiety is common", "stress is increasing"]}, {"label": "長引くストレスは心臓病など身体的問題を引き起こす", "terms": ["prolonged stress", "physical health problems", "heart disease", "cause health problems", "long-term stress", "body and health"]}, {"label": "運動・マインドフルネス・社会的支援", "terms": ["regular exercise", "mindfulness", "seeking social support", "exercise and mindfulness", "social support", "effective management strategies"]}, {"label": "専門家は積極的な対策を勧める", "terms": ["experts advise", "proactive measures", "take action early", "experts recommend", "manage stress", "strategies exist"]}, {"label": "悪化する前にメンタルヘルスを維持", "terms": ["maintain mental health", "before conditions worsen", "mental health", "prevent problems", "stay mentally healthy", "before it gets worse"]}]
   }
 ];
 
@@ -371,6 +390,45 @@ function resetAnswer() {
   updateWordCount();
 }
 
+
+function stemWord(w) {
+  w = w.toLowerCase().replace(/['’]s$/,'').replace(/[^a-z]/g,'');
+  if (w.length > 4 && w.endsWith('ies')) w = w.slice(0,-3) + 'y';
+  else if (w.length > 5 && w.endsWith('ing')) { w = w.slice(0,-3); if (/(.)\1$/.test(w)) w = w.slice(0,-1); }
+  else if (w.length > 4 && w.endsWith('ed')) { w = w.slice(0,-2); if (/(.)\1$/.test(w)) w = w.slice(0,-1); }
+  else if (w.length > 4 && /(s|x|z|ch|sh)es$/.test(w)) w = w.slice(0,-2);
+  else if (w.length > 3 && w.endsWith('s') && !w.endsWith('ss')) w = w.slice(0,-1);
+  if (w.length > 4 && w.endsWith('e')) w = w.slice(0,-1);
+  return w;
+}
+function tokenStems(text) {
+  return (text.toLowerCase().match(/[a-z]+(?:['’][a-z]+)?/g) || []).map(stemWord);
+}
+function termMatches(userStems, term) {
+  const t = tokenStems(term);
+  if (!t.length) return false;
+  for (let i = 0; i + t.length <= userStems.length; i++) {
+    if (t.every((w,j) => userStems[i+j] === w)) return true;
+  }
+  return false;
+}
+function errorHints(text) {
+  const hints = [];
+  const baseVerbs = {go:'goes',have:'has',do:'does',make:'makes',take:'takes',come:'comes',give:'gives',show:'shows',lead:'leads',cause:'causes',need:'needs',require:'requires',seem:'seems',become:'becomes',remain:'remains',depend:'depends',include:'includes',provide:'provides',allow:'allows',help:'helps',work:'works',exist:'exists',occur:'occurs',reduce:'reduces',increase:'increases',promote:'promotes',support:'supports',suggest:'suggests',indicate:'indicates'};
+  let m;
+  const re1 = /\b(he|she|it)\s+(go|have|do|make|take|come|give|show|lead|cause|need|require|seem|become|remain|depend|include|provide|allow|help|work|exist|occur|reduce|increase|promote|support|suggest|indicate)\b/gi;
+  while ((m = re1.exec(text)) !== null) hints.push('✏️ 直し方ヒント：「' + m[0] + '」は三人称単数なので「' + m[1] + ' ' + baseVerbs[m[2].toLowerCase()] + '」になります。');
+  if (/\bpeople\s+is\b/i.test(text)) hints.push('✏️ 直し方ヒント：「people is」は「people are」になります（people は複数扱いです）。');
+  if (/\b(children|men|women)\s+is\b/i.test(text)) hints.push('✏️ 直し方ヒント：複数形の主語には is ではなく are を使います。');
+  const re2 = /\bmore\s+(better|worse|easier|harder|faster|slower|bigger|smaller|higher|lower|stronger|weaker)\b/gi;
+  while ((m = re2.exec(text)) !== null) hints.push('✏️ 直し方ヒント：「' + m[0] + '」は比較級が重なっています。more を取って「' + m[1] + '」だけにします。');
+  const re3 = /\b([A-Za-z]{2,})\s+\1\b/gi;
+  while ((m = re3.exec(text)) !== null) {
+    if (!/^(had|that)$/i.test(m[1])) hints.push('✏️ 直し方ヒント：「' + m[0] + '」と同じ単語が続いています。1つで十分です。');
+  }
+  if (/^\s*[a-z]/.test(text) || /[.!?]\s+[a-z]/.test(text)) hints.push('✏️ 直し方ヒント：文の最初の文字は大文字にします。');
+  return [...new Set(hints)].slice(0,4);
+}
 function scoreAnswer(userText, q) {
   const user = userText.toLowerCase();
   const model = q.modelAnswer.toLowerCase();
@@ -380,11 +438,13 @@ function scoreAnswer(userText, q) {
   let content = 0, structure = 0, vocab = 0, grammar = 0;
   const feedback = [];
 
-  // 内容
-  const hits = modelWords.filter(w => user.includes(w.replace(/[^a-z]/g, ''))).length;
-  const ratio = hits / Math.max(modelWords.length, 1);
-  content = ratio >= 0.5 ? 4 : ratio >= 0.35 ? 3 : ratio >= 0.2 ? 2 : 1;
-  if (content < 3) feedback.push('📝 内容：模範解答のキーワードをより多く含めましょう。両段落の主要情報が入っていますか？');
+  const userStems = tokenStems(userText);
+  const groups = q.conceptGroups || [];
+  const coveredConcepts = groups.filter(g => g.terms.some(t => termMatches(userStems, t)));
+  const missingConcepts = groups.filter(g => !coveredConcepts.includes(g));
+  const ratio = groups.length ? coveredConcepts.length / groups.length : 0;
+  content = ratio >= 0.75 ? 4 : ratio >= 0.55 ? 3 : ratio >= 0.35 ? 2 : 1;
+  if (content < 3) feedback.push('📝 内容：下の「要点チェック」で抜けている要点を確認し、両段落の主要情報を入れましょう。');
 
   // 構成
   const connectives = ['however','therefore','thus','moreover','furthermore','nevertheless','consequently','in addition','as a result','although','while','whereas'];
@@ -407,9 +467,10 @@ function scoreAnswer(userText, q) {
   grammar = (inRange ? 2 : 1) + (avgLen >= 8 && avgLen <= 25 ? 1 : 0) + (userText.includes(',') ? 1 : 0);
   if (!inRange) feedback.push('✅ 語数：' + count + '語です。目標の' + q.minWords + '〜' + q.maxWords + '語に調整しましょう。');
 
+  errorHints(userText).forEach(h => feedback.push(h));
   if (feedback.length === 0) feedback.push('🏆 素晴らしい要約です！内容・構成・語彙・語数すべてバランスが取れています。');
 
-  return { content, structure, vocab, grammar, total: content + structure + vocab + grammar, feedback };
+  return { content, structure, vocab, grammar, total: content + structure + vocab + grammar, feedback, coveredConcepts, missingConcepts };
 }
 
 function getScoreClass(pt) {
@@ -444,6 +505,9 @@ function submitAnswer() {
   result.feedback.forEach(f => {
     const li = document.createElement('li'); li.textContent = f; ul.appendChild(li);
   });
+  const cl = document.getElementById('concept-list'); cl.innerHTML = '';
+  result.coveredConcepts.forEach(g => { const li = document.createElement('li'); li.className = 'concept-covered'; li.textContent = '○ 入っていた要点：' + g.label; cl.appendChild(li); });
+  result.missingConcepts.forEach(g => { const li = document.createElement('li'); li.className = 'concept-missing'; li.textContent = '× 抜けていた要点：' + g.label; cl.appendChild(li); });
   document.getElementById('model-answer-text').textContent = q.modelAnswer;
   document.getElementById('model-word-count').textContent = '語数：' + q.modelWords + '語';
   const exDiv = document.getElementById('explanation-content');
